@@ -1,0 +1,34 @@
+﻿using LoginEngine.BAL.Interfaces;
+using LoginEngine.BAL.Services;
+using LoginEngine.Common.Helper;
+using LoginEngine.DAL.Interfaces;
+using LoginEngine.DAL.Repository;
+
+namespace LoginEngine.API
+{
+    public static class ServiceCollectionExtensions
+    {
+        public static IServiceCollection WithRegisterServices(this IServiceCollection services)
+        {
+            services.AddSingleton<IDbConnectionFactory, DbConnectionFactory>();
+            services.AddScoped<PgHelper>();
+
+            // Auth
+            services.AddScoped<IAuthRepository, AuthRepository>();
+            services.AddScoped<IAuthService, AuthService>();
+
+            // User
+            services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IUserService, UserService>();
+
+            // Role
+            services.AddScoped<IUserRoleRepository, UserRoleRepository>();
+            services.AddScoped<IUserRoleService, UserRoleService>();
+
+            // Email
+            services.AddScoped<IEmailService, EmailService>();
+
+            return services;
+        }
+    }
+}
